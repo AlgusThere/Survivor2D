@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 
 public enum GameState
@@ -33,6 +32,6 @@ public class GameManager : MonoBehaviour
     {
         if(CurrentState == newState) return;
         CurrentState = newState;
-        Time.timeScale = CurrentState == GameState.Paused ? 1f : 0f;
+        Time.timeScale = CurrentState == GameState.Playing ? 1f : 0f;
     }
 }
