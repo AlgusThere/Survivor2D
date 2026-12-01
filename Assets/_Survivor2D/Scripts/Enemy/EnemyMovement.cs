@@ -34,7 +34,7 @@ public class EnemyMovement : MonoBehaviour
         if (Vector2.Distance(_PlayerPos.position, transform.position) < 0.5f)
         {
             gameObject.SetActive(false);
-            _Enemy.SpawnLoot();
+            // _Enemy.SpawnLoot();
             PlayerHealthEvent.OnDamaged((int)_EnemiesSO._DamageAmount);
         }
     }

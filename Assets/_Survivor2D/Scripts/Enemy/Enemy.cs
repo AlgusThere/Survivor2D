@@ -10,8 +10,11 @@ public class Enemy : MonoBehaviour
         _LootParent = GameObject.FindWithTag("LootPool").transform;
     }
 
-    public void SpawnLoot()
+    void OnEnable() => EnemyEvent.SpawnLootRequestedAction += SpawnLoot;
+    void OnDisable() => EnemyEvent.SpawnLootRequestedAction -= SpawnLoot;
+
+    public void SpawnLoot(Transform _transform)
     {
-        Instantiate(_Loot, transform.position, Quaternion.identity, _LootParent);
+        Instantiate(_Loot, _transform.position, Quaternion.identity, _LootParent);
     }
 }

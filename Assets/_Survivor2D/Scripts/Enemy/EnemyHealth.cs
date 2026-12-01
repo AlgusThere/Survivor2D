@@ -6,7 +6,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     float _MaxHealth;
     float _MinHealth = 0f;
-    float _CurrentHealth;
+    public float _CurrentHealth {get; private set;}
 
     void OnEnable()
     {
@@ -18,6 +18,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         _CurrentHealth -= amount;
         _CurrentHealth = Mathf.Max(_CurrentHealth, _MinHealth);
-        if(_CurrentHealth == _MinHealth) gameObject.SetActive(false);
+        if(_CurrentHealth == _MinHealth)
+        {
+            gameObject.SetActive(false);
+            EnemyEvent.RaiseSpawnLoot(gameObject.transform);
+        }
+            
     }
 }

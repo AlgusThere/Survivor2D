@@ -165,6 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _Loot: {fileID: 6804858457311301319, guid: 28b79986edc88d144972b71a41b45fb7, type: 3}
+  _EnemyHealth: {fileID: -3348104353774438676}
 --- !u!114 &301597881570578184
 MonoBehaviour:
   m_ObjectHideFlags: 0
