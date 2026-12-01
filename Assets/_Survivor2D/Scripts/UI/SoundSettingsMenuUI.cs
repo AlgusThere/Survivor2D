@@ -5,28 +5,49 @@ using UnityEngine.UI;
 public class SoundSettingsMenuUI : MonoBehaviour
 {
     [Header("Music UI Settings")]
-    [SerializeField] Slider _MusicValueSlider;
-    [SerializeField] TextMeshProUGUI _MusicValueText;
+    [SerializeField] private Slider _MusicValueSlider;
+    [SerializeField] private TextMeshProUGUI _MusicValueText;
 
     [Header("SFX UI Settings")]
-    [SerializeField] Slider _SFXValueSlider;
-    [SerializeField] TextMeshProUGUI _SFXValueText;
+    [SerializeField] private Slider _SFXValueSlider;
+    [SerializeField] private TextMeshProUGUI _SFXValueText;
 
-    void Start()
+    private void OnEnable()
     {
-        _MusicValueSlider.value = AudioMixerManager.Instance._MusicVolume;
-        _SFXValueSlider.value = AudioMixerManager.Instance._SFXVolume;
-        UpdateMusicValueText(AudioMixerManager.Instance._MusicVolume);
-        UpdateSFXValueText(AudioMixerManager.Instance._SFXVolume);
+        AudioMixerManager audio = AudioMixerManager.Instance;
+        if (audio == null) return;
 
+        // Event tetiklemeden slider'ları kayıtlı değerlere çek
+        _MusicValueSlider.SetValueWithoutNotify(audio._MusicVolume);
+        _SFXValueSlider.SetValueWithoutNotify(audio._SFXVolume);
+        UpdateMusicValueText(audio._MusicVolume);
+        UpdateSFXValueText(audio._SFXVolume);
+
+        _MusicValueSlider.onValueChanged.AddListener(OnMusicSliderChanged);
+        _SFXValueSlider.onValueChanged.AddListener(OnSFXSliderChanged);
     }
 
-    public void UpdateMusicValueText(float value)
+    private void OnDisable()
     {
+        _MusicValueSlider.onValueChanged.RemoveListener(OnMusicSliderChanged);
+        _SFXValueSlider.onValueChanged.RemoveListener(OnSFXSliderChanged);
+    }
+
+    private void OnMusicSliderChanged(float value)
+    {
+        AudioMixerManager.Instance.SetAudioVolume(value);
+        UpdateMusicValueText(value);
+    }
+
+    private void OnSFXSliderChanged(float value)
+    {
+        AudioMixerManager.Instance.SetSFXVolume(value);
+        UpdateSFXValueText(value);
+    }
+
+    private void UpdateMusicValueText(float value) =>
         _MusicValueText.text = Mathf.RoundToInt(value * 100f).ToString();
-    }
-    public void UpdateSFXValueText(float value)
-    {
+
+    private void UpdateSFXValueText(float value) =>
         _SFXValueText.text = Mathf.RoundToInt(value * 100f).ToString();
-    }
 }

@@ -29,8 +29,11 @@ public class AudioMixerManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         LoadAudioVolumeValue();
-
+    }
+    void Start()
+    {
         ApplyAudioSettings();
+        
     }
 
     private void LoadAudioVolumeValue()

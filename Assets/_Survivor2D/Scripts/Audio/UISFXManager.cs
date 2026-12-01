@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class UISFXManager : MonoBehaviour
 {
+    public static UISFXManager Instance;
     [SerializeField] AudioSource _UISFXSource;
     [SerializeField] SoundFXSO _SoundFXSO;
 
@@ -10,6 +11,9 @@ public class UISFXManager : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this) return;
+        Instance = this;
+        
         foreach (AudioClip clip in _SoundFXSO._AudioClips)
         {
             if(clip == null) continue;
