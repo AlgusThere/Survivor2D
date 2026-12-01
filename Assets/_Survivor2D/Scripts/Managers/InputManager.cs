@@ -1,12 +1,9 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-    InputAction _PauseAction;
-
-    void Update()
+    public void PauseTheGame()
     {
-        
+        GameManagerEvent.RaiseGamePause();
     }
 }
